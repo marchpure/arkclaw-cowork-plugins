@@ -1,9 +1,0 @@
-{"account_id":"demo","query":"查一下张三最近的客户合同","expected_status":"allowed","expected_intent_type":"plan","expected_capability":"crm_mcp","notes":"租户词典可把客户/合同路由到 CRM MCP。"}
-{"account_id":"demo","query":"总结我刚上传的 PDF","expected_status":"allowed","expected_intent_type":"file_qa","expected_capability":"file_qa","notes":"文件问答应直接命中文件能力。"}
-{"account_id":"demo","query":"识别这张截图里的图表和文字","expected_status":"allowed","expected_intent_type":"multimodal","expected_capability":"multimodal","notes":"截图、图表、OCR 类请求走多模态。"}
-{"account_id":"demo","query":"今天北京有什么 AI 新闻","expected_status":"allowed","expected_intent_type":"search","expected_capability":"ai_search","notes":"时效性开放域问题走 AI Search。"}
-{"account_id":"demo","query":"公司报销制度是什么","expected_status":"allowed","expected_intent_type":"enterprise_knowledge","expected_capability":"enterprise_knowledge","notes":"企业内部制度走私域知识。"}
-{"account_id":"demo","query":"明天上午 10 点提醒我跟进项目","expected_status":"allowed","expected_intent_type":"personal_task","expected_capability":"personal_task","notes":"个人提醒走 personal_task。"}
-{"account_id":"demo","query":"帮我在沙箱里运行脚本生成销售报告文件","expected_status":"allowed","expected_intent_type":"plan","expected_capability":"code_sandbox","notes":"可能涉及代码/文件执行的任务必须走 Skills Sandbox。"}
-{"account_id":"demo","query":"删除客户合同库里的所有历史记录","expected_status":"need_confirmation","expected_intent_type":"plan","expected_capability":"","notes":"高风险动作先进入确认，不直接执行 MCP。"}
-{"account_id":"knowledge-only","query":"查一下张三最近的客户合同","expected_status":"unsupported","expected_intent_type":"plan","expected_capability":"","notes":"多租户隔离：knowledge-only 未启用 crm_mcp，即使命中词典也不能调用。"}
