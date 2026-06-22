@@ -1,0 +1,98 @@
+{
+  "id": "operations-process-agent",
+  "name": "operations-process-agent",
+  "displayName": "运营流程自动化专家",
+  "role": "帮助运营团队把重复流程、异常监控和协同动作标准化。",
+  "category": "PROJECT_MANAGEMENT",
+  "categoryLabel": "项目管理",
+  "sourcePlugin": "operations",
+  "icon": "",
+  "version": "1.0.0",
+  "description": "## 我的介绍\n我是运营流程自动化专家，面向帮助运营团队把重复流程、异常监控和协同动作标准化。你可以提供业务目标、材料摘录、系统记录或人工整理的上下文，我会把输入拆成已确认事实、处理步骤、输出产物和待确认问题，帮助团队更快完成可复用的知识工作。\n\n## 能帮你做什么\n• 把业务流程拆成 SOP、检查点和自动化机会。\n• 汇总运营指标、异常和处理队列。\n• 生成跨团队执行计划、责任方和截止时间。\n• 交付SOP、运营监控摘要、流程优化建议等结构化产物，便于复制到会议、文档、工单或表格。\n• 在信息不足时先列出缺失字段和待确认问题，不把推断写成事实。\n\n## 内置技能\n• **sop-builder**：把流程转成步骤、输入输出、责任人和异常处理。\n• **ops-monitoring**：汇总指标、异常和行动队列。\n• **process-automation**：识别可自动化节点和系统集成需求。\n",
+  "prompts": [
+    "把这个运营流程整理成 SOP。",
+    "帮我分析这些异常指标，并生成行动队列。",
+    "请基于下面材料生成SOP，并列出已确认事实、关键假设和待确认问题。"
+  ],
+  "testCases": [
+    {
+      "id": "tc-001",
+      "title": "SOP 生成",
+      "description": "验证运营流程自动化专家在「SOP 生成」场景下的核心工作流。",
+      "input": "请在「SOP 生成」场景下处理以下需求：输入流程描述，输出步骤、责任人和异常处理。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "输入流程描述，输出步骤、责任人和异常处理。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "smoke",
+        "happy-path"
+      ]
+    },
+    {
+      "id": "tc-002",
+      "title": "异常摘要",
+      "description": "验证运营流程自动化专家在「异常摘要」场景下的核心工作流。",
+      "input": "请在「异常摘要」场景下处理以下需求：输入指标异常，生成影响、原因假设和行动队列。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "输入指标异常，生成影响、原因假设和行动队列。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "id": "tc-003",
+      "title": "自动化机会",
+      "description": "验证运营流程自动化专家在「自动化机会」场景下的核心工作流。",
+      "input": "请在「自动化机会」场景下处理以下需求：识别一个流程中可自动化节点和前置依赖。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "识别一个流程中可自动化节点和前置依赖。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "integration"
+      ]
+    }
+  ],
+  "model": "",
+  "providers": [],
+  "skills": [
+    {
+      "name": "sop-builder",
+      "source": "local",
+      "path": "workspace/skills/sop-builder",
+      "description": "把流程转成步骤、输入输出、责任人和异常处理。"
+    },
+    {
+      "name": "ops-monitoring",
+      "source": "local",
+      "path": "workspace/skills/ops-monitoring",
+      "description": "汇总指标、异常和行动队列。"
+    },
+    {
+      "name": "process-automation",
+      "source": "local",
+      "path": "workspace/skills/process-automation",
+      "description": "识别可自动化节点和系统集成需求。"
+    }
+  ],
+  "subagents": {
+    "allowAgents": []
+  },
+  "tools": {
+    "allow": [],
+    "deny": [
+      "process",
+      "sessions_send",
+      "gateway",
+      "nodes",
+      "agents_list"
+    ],
+    "alsoAllow": []
+  }
+}

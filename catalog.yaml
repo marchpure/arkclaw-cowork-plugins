@@ -1,0 +1,195 @@
+apiVersion: arkclaw.bytedance.com/v1alpha1
+kind: GalleryCatalog
+metadata:
+  name: arkclaw-ee-gallery
+  description: "arkclaw 企业版插件与业务 Agent 清单"
+spec:
+  packs:
+    - name: knowledge-work-agents
+      templateId: tpl-a-cn-7017289c8c3f
+      version: 1.0.0
+      path: agent-packs/knowledge-work-agents
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+  agents:
+    - name: productivity-workflow-agent
+      displayName: "个人生产力流程专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: GENERAL_OFFICE
+      categoryLabel: "通用办公"
+      sourcePlugin: productivity
+      path: agents/productivity-workflow-agent
+      packPath: agent-packs/knowledge-work-agents/agents/productivity-workflow-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: sales-account-agent
+      displayName: "销售客户推进专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: SALES_BUSINESS
+      categoryLabel: "商务金融"
+      sourcePlugin: sales
+      path: agents/sales-account-agent
+      packPath: agent-packs/knowledge-work-agents/agents/sales-account-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: customer-support-agent
+      displayName: "客户支持工单专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: GENERAL_OFFICE
+      categoryLabel: "通用办公"
+      sourcePlugin: customer-support
+      path: agents/customer-support-agent
+      packPath: agent-packs/knowledge-work-agents/agents/customer-support-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: product-management-agent
+      displayName: "产品管理规格专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: PRODUCT_DEVELOPMENT
+      categoryLabel: "产品研发"
+      sourcePlugin: product-management
+      path: agents/product-management-agent
+      packPath: agent-packs/knowledge-work-agents/agents/product-management-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: marketing-campaign-agent
+      displayName: "营销活动策划专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: MARKETING
+      categoryLabel: "市场营销"
+      sourcePlugin: marketing
+      path: agents/marketing-campaign-agent
+      packPath: agent-packs/knowledge-work-agents/agents/marketing-campaign-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: finance-close-agent
+      displayName: "财务关账分析专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: BUSINESS_FINANCE
+      categoryLabel: "商务金融"
+      sourcePlugin: finance
+      path: agents/finance-close-agent
+      packPath: agent-packs/knowledge-work-agents/agents/finance-close-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: data-analysis-agent
+      displayName: "数据分析建模专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: DATA_ANALYSIS
+      categoryLabel: "数据分析"
+      sourcePlugin: data
+      path: agents/data-analysis-agent
+      packPath: agent-packs/knowledge-work-agents/agents/data-analysis-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: legal-risk-agent
+      displayName: "法务合规审阅专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: GENERAL_OFFICE
+      categoryLabel: "通用办公"
+      sourcePlugin: legal
+      path: agents/legal-risk-agent
+      packPath: agent-packs/knowledge-work-agents/agents/legal-risk-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: engineering-design-agent
+      displayName: "工程研发设计专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: PRODUCT_DEVELOPMENT
+      categoryLabel: "产品研发"
+      sourcePlugin: engineering
+      path: agents/engineering-design-agent
+      packPath: agent-packs/knowledge-work-agents/agents/engineering-design-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: design-system-agent
+      displayName: "设计系统审查专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: CONTENT_CREATION
+      categoryLabel: "内容创作"
+      sourcePlugin: design
+      path: agents/design-system-agent
+      packPath: agent-packs/knowledge-work-agents/agents/design-system-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: human-resources-agent
+      displayName: "人力资源运营专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: HR_ADMIN
+      categoryLabel: "人力行政"
+      sourcePlugin: human-resources
+      path: agents/human-resources-agent
+      packPath: agent-packs/knowledge-work-agents/agents/human-resources-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: operations-process-agent
+      displayName: "运营流程自动化专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: PROJECT_MANAGEMENT
+      categoryLabel: "项目管理"
+      sourcePlugin: operations
+      path: agents/operations-process-agent
+      packPath: agent-packs/knowledge-work-agents/agents/operations-process-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: enterprise-search-agent
+      displayName: "企业知识检索专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: GENERAL_OFFICE
+      categoryLabel: "通用办公"
+      sourcePlugin: enterprise-search
+      path: agents/enterprise-search-agent
+      packPath: agent-packs/knowledge-work-agents/agents/enterprise-search-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: bio-research-agent
+      displayName: "生物医药研发检索专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: DATA_ANALYSIS
+      categoryLabel: "数据分析"
+      sourcePlugin: bio-research
+      path: agents/bio-research-agent
+      packPath: agent-packs/knowledge-work-agents/agents/bio-research-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: agent-template-builder-agent
+      displayName: "Agent 模板制作专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: PRODUCT_DEVELOPMENT
+      categoryLabel: "产品研发"
+      sourcePlugin: cowork-plugin-management
+      path: agents/agent-template-builder-agent
+      packPath: agent-packs/knowledge-work-agents/agents/agent-template-builder-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: small-business-operator-agent
+      displayName: "小微企业经营助手"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: BUSINESS_FINANCE
+      categoryLabel: "商务金融"
+      sourcePlugin: small-business
+      path: agents/small-business-operator-agent
+      packPath: agent-packs/knowledge-work-agents/agents/small-business-operator-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: pdf-review-agent
+      displayName: "PDF 审阅标注专家"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: GENERAL_OFFICE
+      categoryLabel: "通用办公"
+      sourcePlugin: pdf-viewer
+      path: agents/pdf-review-agent
+      packPath: agent-packs/knowledge-work-agents/agents/pdf-review-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+    - name: partner-agent-integration-agent
+      displayName: "合作伙伴 Agent 接入顾问"
+      templateId: tpl-a-cn-7017289c8c3f
+      category: PRODUCT_DEVELOPMENT
+      categoryLabel: "产品研发"
+      sourcePlugin: partner-built
+      path: agents/partner-agent-integration-agent
+      packPath: agent-packs/knowledge-work-agents/agents/partner-agent-integration-agent
+      package: artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip
+      status: draft-agent-pack-generated
+  plugins: []

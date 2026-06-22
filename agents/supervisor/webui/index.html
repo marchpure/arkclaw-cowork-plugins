@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArkClaw · Test Console</title>
+  <link rel="stylesheet" href="__CONSOLE_BASE__/static/styles.css?v=__ASSET_VERSION__" />
+  <!-- Phase 1 markdown rendering: marked + DOMPurify loaded as globals
+       (window.marked / window.DOMPurify). No build step — app.js consumes
+       these from the global scope inside Thread.pushBubble. -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <!-- Phase 2 syntax highlighting: highlight.js common-language bundle.
+       The two stylesheets are gated by prefers-color-scheme so the dark
+       theme kicks in automatically; common-language bundle covers
+       py/js/ts/bash/json/sql/go/rust/java/c/c++/html/css/yaml/md. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css" media="(prefers-color-scheme: dark)">
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+  <!-- Phase 2 math rendering: KaTeX + auto-render extension.
+       app.js calls renderMathInElement after marked + DOMPurify + hljs so
+       math survives sanitisation (KaTeX emits trusted DOM, not strings). -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <script>
+    // Injected by the server: empty when standalone, "/console" when mounted on driver.
+    window.CONSOLE_BASE = "__CONSOLE_BASE__";
+    window.ASSET_VERSION = "__ASSET_VERSION__";
+    console.log("[ArkClaw console] asset_version=" + window.ASSET_VERSION + " base=" + window.CONSOLE_BASE);
+  </script>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-text">ArkClaw</span>
+      <span class="brand-sub">Test Console</span>
+    </div>
+    <div class="identity">
+      <label>account
+        <input id="account-input" value="acct-demo" autocomplete="off" />
+      </label>
+      <label>user
+        <input id="user-input" value="alice" autocomplete="off" />
+      </label>
+      <label>session
+        <input id="session-input" placeholder="auto" autocomplete="off" readonly
+               title="跟随当前对话自动更新；只读，避免误改后 file_qa session_recent 命中为空。" />
+      </label>
+      <button id="identity-apply" class="ghost" title="Apply identity to all panels">apply</button>
+    </div>
+    <div class="topbar-status">
+      <button id="seed-btn" class="ghost" title="灌入 3 个示例文件（合同 md / 笔记 txt / demo png）">🌱 灌入示例</button>
+      <button id="smoke-btn" class="ghost" title="对每个 wired adapter 各跑一次">🚀 一键 smoke</button>
+      <span id="health-pill" class="pill">offline</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="thread-sidebar">
+      <div class="thread-sidebar-head">
+        <button id="new-thread-btn" class="primary thread-new">＋ 新对话</button>
+      </div>
+      <ul id="thread-list" class="thread-list"></ul>
+    </aside>
+
+    <section class="chat-pane">
+      <div class="chat-toolbar" id="chat-toolbar">
+        <span class="muted small" id="chat-toolbar-label">当前会话</span>
+        <button id="share-thread-btn" class="ghost" title="分享当前会话">🔗 分享</button>
+      </div>
+      <div id="thread" class="thread"></div>
+
+      <!-- Compact single-shell composer modelled after Doubao /
+           ChatGPT. The + button opens an attachment menu; debug-mode
+           reveals the legacy mode-select row below. -->
+      <div class="composer">
+        <div class="composer-shell" id="composer-shell">
+          <button class="composer-plus" id="plus-btn" type="button"
+                  title="附加…" aria-haspopup="menu" aria-expanded="false">+</button>
+          <textarea id="prompt-input" class="composer-textarea" rows="1"
+                    placeholder="问点什么 — 涉及文件 / 图片 / 工具会自动路由"></textarea>
+          <div class="composer-actions">
+            <span class="composer-chip" id="model-chip" hidden></span>
+            <span class="composer-chip composer-chip-mode" title="路由策略">标准</span>
+            <button class="composer-icon-btn" id="mic-btn" type="button" disabled
+                    title="语音输入（暂未实现）" aria-label="语音输入">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor"
+                   stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5.5" y="2" width="5" height="8" rx="2.5"/>
+                <path d="M3 8a5 5 0 0 0 10 0"/>
+                <path d="M8 13v2"/>
+              </svg>
+            </button>
+            <button class="composer-send" id="send-btn" type="button" title="发送" aria-label="发送">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 13V3M8 3l-4 4M8 3l4 4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- + button popup menu (hidden until plus-btn is clicked). -->
+        <div class="plus-menu" id="plus-menu" hidden role="menu">
+          <button class="plus-menu-item" data-act="upload" role="menuitem">
+            <span class="plus-menu-icon">📎</span><span>上传本地文件</span>
+          </button>
+          <button class="plus-menu-item" data-act="open-files" role="menuitem">
+            <span class="plus-menu-icon">📁</span><span>查看已上传文件</span>
+          </button>
+          <button class="plus-menu-item" data-act="open-capabilities" role="menuitem">
+            <span class="plus-menu-icon">⚡</span><span>查看可用能力</span>
+          </button>
+        </div>
+
+        <!-- Hidden file input + composer hint + dev-only mode row. -->
+        <div class="composer-tail">
+          <input id="file-input" type="file" hidden />
+          <span class="hint" id="composer-hint"></span>
+        </div>
+        <!-- dev-only: revealed with ?debug=1 or localStorage.console_debug=1 -->
+        <div class="composer-modes" id="composer-modes">
+          <span class="modes-label">能力</span>
+          <select id="mode-select" class="mode-select"></select>
+          <input id="capability-name" class="mode-name" placeholder="capability_name (留空使用 type 同名)" />
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-pane">
+      <nav class="tabbar">
+        <button class="tab active" data-tab="capabilities">能力</button>
+        <button class="tab" data-tab="files">文件</button>
+        <button class="tab" data-tab="events">事件流</button>
+      </nav>
+
+      <section class="tab-body" id="tab-capabilities">
+        <p class="muted small">点击能力可填到下方 composer 里。</p>
+        <ul id="capability-list" class="capability-list"></ul>
+      </section>
+
+      <section class="tab-body hidden" id="tab-files">
+        <div class="files-toolbar">
+          <!-- @deprecated — `#files-refresh` has no click handler in
+               app.js; `refreshFiles()` is already invoked on boot,
+               identity-apply, and after upload. Button is kept hidden
+               so we don't change layout while marking. Delete in the
+               next cleanup pass. -->
+          <button id="files-refresh" class="ghost" hidden>刷新</button>
+          <span class="hint">drop / 点击上传</span>
+        </div>
+        <ul id="file-list" class="file-list"></ul>
+      </section>
+
+      <section class="tab-body hidden" id="tab-events">
+        <div class="files-toolbar">
+          <button id="events-clear" class="ghost">清空</button>
+          <span class="hint" id="stream-status">未连接</span>
+        </div>
+        <ul id="event-list" class="event-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <div id="share-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="share-modal-close" title="关闭">✕</button>
+      <h3>分享当前会话</h3>
+      <p class="muted small">链接是只读快照；之后再发的消息不会出现在分享版本里。</p>
+      <div class="share-link-row">
+        <input id="share-link-input" type="text" readonly />
+        <button id="share-copy-link" class="primary">复制链接</button>
+      </div>
+      <button id="share-copy-md" class="ghost share-md-btn">复制为 Markdown</button>
+      <p id="share-feedback" class="muted small share-feedback"></p>
+    </div>
+  </div>
+
+  <script>
+    // @deprecated — superseded by the standalone webui/share.html viewer
+    // served at GET /share/{token}. The old flow injected SHARED_TOKEN
+    // here and reused this SPA in read-only mode, which still loaded the
+    // full app.js + made calls to /api/capabilities / /api/files /
+    // /api/threads and leaked the rest of the console's surface to
+    // anyone with a share link. The placeholder is kept so the in-SPA
+    // boot path is detectable as "not a share" and falls through to the
+    // normal console flow. Delete once the deprecated bootSharedViewer
+    // function in app.js is removed.
+    window.SHARED_TOKEN = "";
+  </script>
+  <script type="module" src="__CONSOLE_BASE__/static/app.js?v=__ASSET_VERSION__"></script>
+</body>
+</html>

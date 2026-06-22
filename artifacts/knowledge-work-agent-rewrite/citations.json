@@ -1,0 +1,59 @@
+{
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "Knowledge-work plugins are file-based markdown/JSON structures with skills, commands and connectors.",
+      "source_ids": [
+        "S1",
+        "S3"
+      ],
+      "artifact_location": "README.md",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "C2",
+      "text": "Official ArkClaw/OpenClaw agent-pack delivery requires openclaw-agent-pack manifest, config/workspace path consistency, empty model/providers, local skills, 3-5 prompts/testCases, smoke coverage and default deny tool policy.",
+      "source_ids": [
+        "S2"
+      ],
+      "artifact_location": "agent-packs/knowledge-work-agents/manifest.json and config.json files",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "C3",
+      "text": "The current public GitHub repository exposes 18 named plugin directories relevant to this rewrite.",
+      "source_ids": [
+        "S3"
+      ],
+      "artifact_location": "mapping.md",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "C3A",
+      "text": "Upstream skill names were audited from a local shallow clone of anthropics/knowledge-work-plugins.",
+      "source_ids": [
+        "S3"
+      ],
+      "artifact_location": "source-audit.md and manifest.json files",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "C4",
+      "text": "arkclaw-ee-gallery keeps a gallery catalog and local agents mirror while official publishable content is under agent-packs.",
+      "source_ids": [
+        "S4"
+      ],
+      "artifact_location": "catalog.yaml",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "C5",
+      "text": "The gallery category options include HR/admin, business/finance, marketing, content creation, ecommerce/retail, product/R&D, data analysis, project management and general office categories.",
+      "source_ids": [
+        "S5"
+      ],
+      "artifact_location": "catalog.yaml and config.json categoryLabel fields",
+      "confidence": "high"
+    }
+  ]
+}

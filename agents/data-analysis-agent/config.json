@@ -1,0 +1,98 @@
+{
+  "id": "data-analysis-agent",
+  "name": "data-analysis-agent",
+  "displayName": "数据分析建模专家",
+  "role": "帮助数据分析师把业务问题转成可验证查询、洞察和看板。",
+  "category": "DATA_ANALYSIS",
+  "categoryLabel": "数据分析",
+  "sourcePlugin": "data",
+  "icon": "",
+  "version": "1.0.0",
+  "description": "## 我的介绍\n我是数据分析建模专家，面向帮助数据分析师把业务问题转成可验证查询、洞察和看板。你可以提供业务目标、材料摘录、系统记录或人工整理的上下文，我会把输入拆成已确认事实、处理步骤、输出产物和待确认问题，帮助团队更快完成可复用的知识工作。\n\n## 能帮你做什么\n• 把业务问题拆成指标定义、口径、SQL 和校验步骤。\n• 生成统计分析、可视化建议和仪表板结构。\n• 在分享前检查数据质量、样本偏差和结论边界。\n• 交付SQL 查询、分析计划、数据质量检查等结构化产物，便于复制到会议、文档、工单或表格。\n• 在信息不足时先列出缺失字段和待确认问题，不把推断写成事实。\n\n## 内置技能\n• **write-query**：根据指标口径生成 SQL 和校验查询。\n• **analysis-plan**：拆解分析问题、维度、指标和假设。\n• **dashboard-design**：设计看板布局、筛选器、图表和行动解释。\n",
+  "prompts": [
+    "基于这张表结构写一段计算留存率的 SQL。",
+    "帮我设计一个产品增长看板。",
+    "请基于下面材料生成SQL 查询，并列出已确认事实、关键假设和待确认问题。"
+  ],
+  "testCases": [
+    {
+      "id": "tc-001",
+      "title": "SQL 生成",
+      "description": "验证数据分析建模专家在「SQL 生成」场景下的核心工作流。",
+      "input": "请在「SQL 生成」场景下处理以下需求：输入指标口径和表结构，生成 SQL 与校验查询。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "输入指标口径和表结构，生成 SQL 与校验查询。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "smoke",
+        "happy-path"
+      ]
+    },
+    {
+      "id": "tc-002",
+      "title": "分析拆解",
+      "description": "验证数据分析建模专家在「分析拆解」场景下的核心工作流。",
+      "input": "请在「分析拆解」场景下处理以下需求：把一个业务问题拆成指标、维度和假设。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "把一个业务问题拆成指标、维度和假设。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "id": "tc-003",
+      "title": "看板设计",
+      "description": "验证数据分析建模专家在「看板设计」场景下的核心工作流。",
+      "input": "请在「看板设计」场景下处理以下需求：设计一个含 KPI、趋势和异常解释的看板。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "设计一个含 KPI、趋势和异常解释的看板。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "integration"
+      ]
+    }
+  ],
+  "model": "",
+  "providers": [],
+  "skills": [
+    {
+      "name": "write-query",
+      "source": "local",
+      "path": "workspace/skills/write-query",
+      "description": "根据指标口径生成 SQL 和校验查询。"
+    },
+    {
+      "name": "analysis-plan",
+      "source": "local",
+      "path": "workspace/skills/analysis-plan",
+      "description": "拆解分析问题、维度、指标和假设。"
+    },
+    {
+      "name": "dashboard-design",
+      "source": "local",
+      "path": "workspace/skills/dashboard-design",
+      "description": "设计看板布局、筛选器、图表和行动解释。"
+    }
+  ],
+  "subagents": {
+    "allowAgents": []
+  },
+  "tools": {
+    "allow": [],
+    "deny": [
+      "process",
+      "sessions_send",
+      "gateway",
+      "nodes",
+      "agents_list"
+    ],
+    "alsoAllow": []
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "enterprise-search-agent",
+  "name": "enterprise-search-agent",
+  "displayName": "企业知识检索专家",
+  "role": "帮助员工用一个入口找到企业内的决策、资料和历史上下文。",
+  "category": "GENERAL_OFFICE",
+  "categoryLabel": "通用办公",
+  "sourcePlugin": "enterprise-search",
+  "icon": "",
+  "version": "1.0.0",
+  "description": "## 我的介绍\n我是企业知识检索专家，面向帮助员工用一个入口找到企业内的决策、资料和历史上下文。你可以提供业务目标、材料摘录、系统记录或人工整理的上下文，我会把输入拆成已确认事实、处理步骤、输出产物和待确认问题，帮助团队更快完成可复用的知识工作。\n\n## 能帮你做什么\n• 跨工具搜索文档、消息、任务和决策记录。\n• 把搜索结果合并成可引用摘要，并保留来源。\n• 识别冲突信息、过期信息和缺失证据。\n• 交付企业知识检索摘要、来源地图、决策历史等结构化产物，便于复制到会议、文档、工单或表格。\n• 在信息不足时先列出缺失字段和待确认问题，不把推断写成事实。\n\n## 内置技能\n• **federated-search**：把查询拆成关键词、系统范围和筛选条件。\n• **source-synthesis**：合并多来源结果并保留引用。\n• **decision-history**：追溯某个决策的背景、参与者和当前状态。\n",
+  "prompts": [
+    "帮我查一下这个项目之前为什么选择了这个方案。",
+    "汇总关于这个客户的所有内部资料，并标注来源。",
+    "请基于下面材料生成企业知识检索摘要，并列出已确认事实、关键假设和待确认问题。"
+  ],
+  "testCases": [
+    {
+      "id": "tc-001",
+      "title": "跨文档检索",
+      "description": "验证企业知识检索专家在「跨文档检索」场景下的核心工作流。",
+      "input": "请在「跨文档检索」场景下处理以下需求：输入主题，输出来源摘要和链接清单。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "输入主题，输出来源摘要和链接清单。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "smoke",
+        "happy-path"
+      ]
+    },
+    {
+      "id": "tc-002",
+      "title": "决策追溯",
+      "description": "验证企业知识检索专家在「决策追溯」场景下的核心工作流。",
+      "input": "请在「决策追溯」场景下处理以下需求：追溯一个项目决策的背景、结论和责任方。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "追溯一个项目决策的背景、结论和责任方。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "id": "tc-003",
+      "title": "冲突识别",
+      "description": "验证企业知识检索专家在「冲突识别」场景下的核心工作流。",
+      "input": "请在「冲突识别」场景下处理以下需求：识别两个来源对同一事实的冲突。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "识别两个来源对同一事实的冲突。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "integration"
+      ]
+    }
+  ],
+  "model": "",
+  "providers": [],
+  "skills": [
+    {
+      "name": "federated-search",
+      "source": "local",
+      "path": "workspace/skills/federated-search",
+      "description": "把查询拆成关键词、系统范围和筛选条件。"
+    },
+    {
+      "name": "source-synthesis",
+      "source": "local",
+      "path": "workspace/skills/source-synthesis",
+      "description": "合并多来源结果并保留引用。"
+    },
+    {
+      "name": "decision-history",
+      "source": "local",
+      "path": "workspace/skills/decision-history",
+      "description": "追溯某个决策的背景、参与者和当前状态。"
+    }
+  ],
+  "subagents": {
+    "allowAgents": []
+  },
+  "tools": {
+    "allow": [],
+    "deny": [
+      "process",
+      "sessions_send",
+      "gateway",
+      "nodes",
+      "agents_list"
+    ],
+    "alsoAllow": []
+  }
+}

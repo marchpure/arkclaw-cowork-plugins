@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "packageType": "openclaw-agent-pack",
+  "id": "tpl-a-cn-7017289c8c3f",
+  "name": "knowledge-work-agents",
+  "displayName": "Knowledge Work Agents",
+  "version": "1.0.0",
+  "description": "将 knowledge-work-plugins 中可核验的岗位插件改写为 ArkClaw/OpenClaw 可安装的多 Agent 模板包。",
+  "defaultModel": "",
+  "compat": {
+    "openclaw": ">=0.5.0",
+    "openclawMax": "<2.0.0",
+    "node": ">=18.0.0"
+  },
+  "install": {
+    "supportsSingleAgentInstall": true,
+    "supportsAllAgentsInstall": true,
+    "defaultSelection": "all",
+    "conflictPolicy": "reconcile",
+    "requiresConfirmation": true,
+    "localTestScript": "scripts/install.sh",
+    "singleAgentExample": "/acteam install_agents /Users/bytedance/Code/arkclaw-ee-gallery/artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip --agent-name {agent-name}",
+    "allAgentsExample": "/acteam install_agents /Users/bytedance/Code/arkclaw-ee-gallery/artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip --all",
+    "localSingleAgentExample": "bash scripts/install.sh --agent-name {agent-name}",
+    "localAllAgentsExample": "bash scripts/install.sh --all",
+    "mergeModes": [
+      "add-only",
+      "reconcile",
+      "overwrite"
+    ]
+  },
+  "agents": [
+    {
+      "name": "productivity-workflow-agent",
+      "version": "1.0.0",
+      "config": "agents/productivity-workflow-agent/config.json",
+      "workspace": "agents/productivity-workflow-agent/workspace",
+      "skills": "agents/productivity-workflow-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "sales-account-agent",
+      "version": "1.0.0",
+      "config": "agents/sales-account-agent/config.json",
+      "workspace": "agents/sales-account-agent/workspace",
+      "skills": "agents/sales-account-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "customer-support-agent",
+      "version": "1.0.0",
+      "config": "agents/customer-support-agent/config.json",
+      "workspace": "agents/customer-support-agent/workspace",
+      "skills": "agents/customer-support-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "product-management-agent",
+      "version": "1.0.0",
+      "config": "agents/product-management-agent/config.json",
+      "workspace": "agents/product-management-agent/workspace",
+      "skills": "agents/product-management-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "marketing-campaign-agent",
+      "version": "1.0.0",
+      "config": "agents/marketing-campaign-agent/config.json",
+      "workspace": "agents/marketing-campaign-agent/workspace",
+      "skills": "agents/marketing-campaign-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "finance-close-agent",
+      "version": "1.0.0",
+      "config": "agents/finance-close-agent/config.json",
+      "workspace": "agents/finance-close-agent/workspace",
+      "skills": "agents/finance-close-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "data-analysis-agent",
+      "version": "1.0.0",
+      "config": "agents/data-analysis-agent/config.json",
+      "workspace": "agents/data-analysis-agent/workspace",
+      "skills": "agents/data-analysis-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "legal-risk-agent",
+      "version": "1.0.0",
+      "config": "agents/legal-risk-agent/config.json",
+      "workspace": "agents/legal-risk-agent/workspace",
+      "skills": "agents/legal-risk-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "engineering-design-agent",
+      "version": "1.0.0",
+      "config": "agents/engineering-design-agent/config.json",
+      "workspace": "agents/engineering-design-agent/workspace",
+      "skills": "agents/engineering-design-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "design-system-agent",
+      "version": "1.0.0",
+      "config": "agents/design-system-agent/config.json",
+      "workspace": "agents/design-system-agent/workspace",
+      "skills": "agents/design-system-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "human-resources-agent",
+      "version": "1.0.0",
+      "config": "agents/human-resources-agent/config.json",
+      "workspace": "agents/human-resources-agent/workspace",
+      "skills": "agents/human-resources-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "operations-process-agent",
+      "version": "1.0.0",
+      "config": "agents/operations-process-agent/config.json",
+      "workspace": "agents/operations-process-agent/workspace",
+      "skills": "agents/operations-process-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "enterprise-search-agent",
+      "version": "1.0.0",
+      "config": "agents/enterprise-search-agent/config.json",
+      "workspace": "agents/enterprise-search-agent/workspace",
+      "skills": "agents/enterprise-search-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "bio-research-agent",
+      "version": "1.0.0",
+      "config": "agents/bio-research-agent/config.json",
+      "workspace": "agents/bio-research-agent/workspace",
+      "skills": "agents/bio-research-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "agent-template-builder-agent",
+      "version": "1.0.0",
+      "config": "agents/agent-template-builder-agent/config.json",
+      "workspace": "agents/agent-template-builder-agent/workspace",
+      "skills": "agents/agent-template-builder-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "small-business-operator-agent",
+      "version": "1.0.0",
+      "config": "agents/small-business-operator-agent/config.json",
+      "workspace": "agents/small-business-operator-agent/workspace",
+      "skills": "agents/small-business-operator-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "pdf-review-agent",
+      "version": "1.0.0",
+      "config": "agents/pdf-review-agent/config.json",
+      "workspace": "agents/pdf-review-agent/workspace",
+      "skills": "agents/pdf-review-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    },
+    {
+      "name": "partner-agent-integration-agent",
+      "version": "1.0.0",
+      "config": "agents/partner-agent-integration-agent/config.json",
+      "workspace": "agents/partner-agent-integration-agent/workspace",
+      "skills": "agents/partner-agent-integration-agent/workspace/skills",
+      "promptsCount": 3,
+      "testCasesCount": 3
+    }
+  ],
+  "excludes": [
+    "sessions",
+    "credentials",
+    "memory",
+    "private keys",
+    "machine-specific runtime state"
+  ]
+}

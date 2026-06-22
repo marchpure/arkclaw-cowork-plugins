@@ -1,0 +1,22 @@
+{
+  "artifact_type": "custom",
+  "title": "Knowledge Work Plugins ArkClaw Agent Rewrite",
+  "audience": "ArkClaw Agent 广场模板贡献者和发布审核人",
+  "generated_at": "2026-06-21T15:08:59.741219+00:00",
+  "source_count": 5,
+  "agent_count": 18,
+  "main_entry": "artifacts/knowledge-work-agent-rewrite/README.md",
+  "assumptions": [
+    "用户附件声称 20 个插件但只命名 18 个；未命名的 2 个未生成。",
+    "模板尚未经过 ArkClaw STG 平台真实导入和平台侧会话导出；当前已证明本地静态 pack 结构合规，并通过本机 Hermes 长时间行为验证。"
+  ],
+  "export_targets": [
+    "agent-packs/knowledge-work-agents/",
+    "agent-packs/packs.json",
+    "agents/<slug>/",
+    "/Users/bytedance/Code/arkclaw-ee-gallery/artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip",
+    "artifacts/knowledge-work-agent-rewrite/analysis-report.md",
+    "artifacts/knowledge-work-agent-rewrite/output/report.md",
+    "artifacts/knowledge-work-agent-rewrite/hermes-validation-report.md"
+  ]
+}

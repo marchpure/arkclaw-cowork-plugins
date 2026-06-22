@@ -1,0 +1,485 @@
+// Runtime reference only. Standard agent-pack installation derives runtime config from manifest/config.
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": ""
+      },
+      "subagents": {
+        "maxConcurrent": 3,
+        "maxSpawnDepth": 1,
+        "maxChildrenPerAgent": 4
+      }
+    },
+    "list": [
+      {
+        "id": "{agent-id:productivity-workflow-agent}",
+        "name": "productivity-workflow-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "daily-agenda",
+          "task-triage",
+          "context-brief"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:sales-account-agent}",
+        "name": "sales-account-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "account-research",
+          "call-prep",
+          "pipeline-review"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:customer-support-agent}",
+        "name": "customer-support-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "ticket-triage",
+          "customer-reply",
+          "escalation-pack"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:product-management-agent}",
+        "name": "product-management-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "write-spec",
+          "research-synthesis",
+          "roadmap-update"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:marketing-campaign-agent}",
+        "name": "marketing-campaign-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "campaign-brief",
+          "brand-voice",
+          "performance-readout"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:finance-close-agent}",
+        "name": "finance-close-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "reconciliation",
+          "variance-analysis",
+          "close-checklist"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:data-analysis-agent}",
+        "name": "data-analysis-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "write-query",
+          "analysis-plan",
+          "dashboard-design"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:legal-risk-agent}",
+        "name": "legal-risk-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "contract-review",
+          "nda-triage",
+          "compliance-navigation"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:engineering-design-agent}",
+        "name": "engineering-design-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "design-review",
+          "code-review",
+          "implementation-plan"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:design-system-agent}",
+        "name": "design-system-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "design-critique",
+          "component-spec",
+          "brand-alignment"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:human-resources-agent}",
+        "name": "human-resources-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "recruiting-brief",
+          "onboarding-plan",
+          "policy-answer"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:operations-process-agent}",
+        "name": "operations-process-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "sop-builder",
+          "ops-monitoring",
+          "process-automation"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:enterprise-search-agent}",
+        "name": "enterprise-search-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "federated-search",
+          "source-synthesis",
+          "decision-history"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:bio-research-agent}",
+        "name": "bio-research-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "literature-review",
+          "target-prioritization",
+          "clinical-landscape"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:agent-template-builder-agent}",
+        "name": "agent-template-builder-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "template-distill",
+          "package-check",
+          "release-readiness"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:small-business-operator-agent}",
+        "name": "small-business-operator-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "business-plan",
+          "cashflow-check",
+          "customer-followup"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:pdf-review-agent}",
+        "name": "pdf-review-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "pdf-summary",
+          "annotation-plan",
+          "evidence-extract"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      },
+      {
+        "id": "{agent-id:partner-agent-integration-agent}",
+        "name": "partner-agent-integration-agent",
+        "workspace": "{workspace-dir}",
+        "agentDir": "{agent-state-dir}/agent",
+        "model": "",
+        "skills": [
+          "partner-intake",
+          "compatibility-review",
+          "listing-adaptation"
+        ],
+        "subagents": {
+          "allowAgents": []
+        },
+        "tools": {
+          "allow": [],
+          "deny": [
+            "process",
+            "sessions_send",
+            "gateway",
+            "nodes",
+            "agents_list"
+          ],
+          "alsoAllow": []
+        }
+      }
+    ]
+  }
+}

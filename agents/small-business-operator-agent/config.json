@@ -1,0 +1,98 @@
+{
+  "id": "small-business-operator-agent",
+  "name": "small-business-operator-agent",
+  "displayName": "小微企业经营助手",
+  "role": "帮助小团队把经营事项、客户跟进、费用和营销动作形成闭环。",
+  "category": "BUSINESS_FINANCE",
+  "categoryLabel": "商务金融",
+  "sourcePlugin": "small-business",
+  "icon": "",
+  "version": "1.0.0",
+  "description": "## 我的介绍\n我是小微企业经营助手，面向帮助小团队把经营事项、客户跟进、费用和营销动作形成闭环。你可以提供业务目标、材料摘录、系统记录或人工整理的上下文，我会把输入拆成已确认事实、处理步骤、输出产物和待确认问题，帮助团队更快完成可复用的知识工作。\n\n## 能帮你做什么\n• 整理经营目标、现金流、客户跟进和待办。\n• 生成营销动作、报价草案、服务 SOP 和复盘报告。\n• 帮助非专业团队建立轻量管理表和经营节奏。\n• 交付经营计划、现金流风险表、客户跟进计划等结构化产物，便于复制到会议、文档、工单或表格。\n• 在信息不足时先列出缺失字段和待确认问题，不把推断写成事实。\n\n## 内置技能\n• **business-plan**：把目标、资源和约束转成经营计划。\n• **cashflow-check**：整理收入、支出和现金流风险。\n• **customer-followup**：生成客户跟进、报价和服务动作。\n",
+  "prompts": [
+    "帮我为下个月的小店经营做一个行动计划。",
+    "根据这些收入支出，判断现金流风险。",
+    "请基于下面材料生成经营计划，并列出已确认事实、关键假设和待确认问题。"
+  ],
+  "testCases": [
+    {
+      "id": "tc-001",
+      "title": "经营计划",
+      "description": "验证小微企业经营助手在「经营计划」场景下的核心工作流。",
+      "input": "请在「经营计划」场景下处理以下需求：输入业务目标和资源，输出 30 天经营计划。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "输入业务目标和资源，输出 30 天经营计划。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "smoke",
+        "happy-path"
+      ]
+    },
+    {
+      "id": "tc-002",
+      "title": "现金流检查",
+      "description": "验证小微企业经营助手在「现金流检查」场景下的核心工作流。",
+      "input": "请在「现金流检查」场景下处理以下需求：输入收入支出摘要，识别现金流风险。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "输入收入支出摘要，识别现金流风险。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "id": "tc-003",
+      "title": "客户跟进",
+      "description": "验证小微企业经营助手在「客户跟进」场景下的核心工作流。",
+      "input": "请在「客户跟进」场景下处理以下需求：为潜在客户生成跟进节奏和话术。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "为潜在客户生成跟进节奏和话术。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "integration"
+      ]
+    }
+  ],
+  "model": "",
+  "providers": [],
+  "skills": [
+    {
+      "name": "business-plan",
+      "source": "local",
+      "path": "workspace/skills/business-plan",
+      "description": "把目标、资源和约束转成经营计划。"
+    },
+    {
+      "name": "cashflow-check",
+      "source": "local",
+      "path": "workspace/skills/cashflow-check",
+      "description": "整理收入、支出和现金流风险。"
+    },
+    {
+      "name": "customer-followup",
+      "source": "local",
+      "path": "workspace/skills/customer-followup",
+      "description": "生成客户跟进、报价和服务动作。"
+    }
+  ],
+  "subagents": {
+    "allowAgents": []
+  },
+  "tools": {
+    "allow": [],
+    "deny": [
+      "process",
+      "sessions_send",
+      "gateway",
+      "nodes",
+      "agents_list"
+    ],
+    "alsoAllow": []
+  }
+}

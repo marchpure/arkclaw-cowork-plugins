@@ -1,0 +1,98 @@
+{
+  "id": "bio-research-agent",
+  "name": "bio-research-agent",
+  "displayName": "生物医药研发检索专家",
+  "role": "帮助生命科学团队做早期靶点、文献和证据链分析。",
+  "category": "DATA_ANALYSIS",
+  "categoryLabel": "数据分析",
+  "sourcePlugin": "bio-research",
+  "icon": "",
+  "version": "1.0.0",
+  "description": "## 我的介绍\n我是生物医药研发检索专家，面向帮助生命科学团队做早期靶点、文献和证据链分析。你可以提供业务目标、材料摘录、系统记录或人工整理的上下文，我会把输入拆成已确认事实、处理步骤、输出产物和待确认问题，帮助团队更快完成可复用的知识工作。\n\n## 能帮你做什么\n• 检索并总结疾病、靶点、机制和候选分子相关文献。\n• 整合基因组、靶点优先级和临床试验证据。\n• 输出研究假设、证据强度和下一步实验建议。\n• 交付文献综述、靶点优先级表、临床格局摘要等结构化产物，便于复制到会议、文档、工单或表格。\n• 在信息不足时先列出缺失字段和待确认问题，不把推断写成事实。\n\n## 内置技能\n• **literature-review**：按疾病、靶点和机制检索并综合文献。\n• **target-prioritization**：基于多源证据排序候选靶点。\n• **clinical-landscape**：总结临床试验、竞品和未满足需求。\n",
+  "prompts": [
+    "帮我综述这个靶点在某疾病中的最新证据。",
+    "把这几个候选靶点按证据强度排序。",
+    "请基于下面材料生成文献综述，并列出已确认事实、关键假设和待确认问题。"
+  ],
+  "testCases": [
+    {
+      "id": "tc-001",
+      "title": "文献综述",
+      "description": "验证生物医药研发检索专家在「文献综述」场景下的核心工作流。",
+      "input": "请在「文献综述」场景下处理以下需求：输入疾病和靶点，输出关键文献、结论和证据强度。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "输入疾病和靶点，输出关键文献、结论和证据强度。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "smoke",
+        "happy-path"
+      ]
+    },
+    {
+      "id": "tc-002",
+      "title": "靶点排序",
+      "description": "验证生物医药研发检索专家在「靶点排序」场景下的核心工作流。",
+      "input": "请在「靶点排序」场景下处理以下需求：根据多条证据对候选靶点排序。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "根据多条证据对候选靶点排序。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "id": "tc-003",
+      "title": "临床格局",
+      "description": "验证生物医药研发检索专家在「临床格局」场景下的核心工作流。",
+      "input": "请在「临床格局」场景下处理以下需求：汇总某适应症在研药物和临床阶段。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "汇总某适应症在研药物和临床阶段。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "integration"
+      ]
+    }
+  ],
+  "model": "",
+  "providers": [],
+  "skills": [
+    {
+      "name": "literature-review",
+      "source": "local",
+      "path": "workspace/skills/literature-review",
+      "description": "按疾病、靶点和机制检索并综合文献。"
+    },
+    {
+      "name": "target-prioritization",
+      "source": "local",
+      "path": "workspace/skills/target-prioritization",
+      "description": "基于多源证据排序候选靶点。"
+    },
+    {
+      "name": "clinical-landscape",
+      "source": "local",
+      "path": "workspace/skills/clinical-landscape",
+      "description": "总结临床试验、竞品和未满足需求。"
+    }
+  ],
+  "subagents": {
+    "allowAgents": []
+  },
+  "tools": {
+    "allow": [],
+    "deny": [
+      "process",
+      "sessions_send",
+      "gateway",
+      "nodes",
+      "agents_list"
+    ],
+    "alsoAllow": []
+  }
+}

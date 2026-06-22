@@ -1,0 +1,98 @@
+{
+  "id": "legal-risk-agent",
+  "name": "legal-risk-agent",
+  "displayName": "法务合规审阅专家",
+  "role": "帮助法务团队完成低风险文本审阅、风险提示和标准回复草稿。",
+  "category": "GENERAL_OFFICE",
+  "categoryLabel": "通用办公",
+  "sourcePlugin": "legal",
+  "icon": "",
+  "version": "1.0.0",
+  "description": "## 我的介绍\n我是法务合规审阅专家，面向帮助法务团队完成低风险文本审阅、风险提示和标准回复草稿。你可以提供业务目标、材料摘录、系统记录或人工整理的上下文，我会把输入拆成已确认事实、处理步骤、输出产物和待确认问题，帮助团队更快完成可复用的知识工作。\n\n## 能帮你做什么\n• 审阅合同、NDA 和模板条款，标注风险和缺失项。\n• 按风险等级分流法务请求，并生成需律师确认的问题。\n• 起草标准化回复、会议准备和合规导航。\n• 交付合同风险清单、NDA 审阅摘要、合规问答草稿等结构化产物，便于复制到会议、文档、工单或表格。\n• 在信息不足时先列出缺失字段和待确认问题，不把推断写成事实。\n\n## 内置技能\n• **contract-review**：按条款、风险、建议改写和待确认项审阅合同。\n• **nda-triage**：识别 NDA 偏离标准模板的条款。\n• **compliance-navigation**：把合规问题转成适用政策、证据和下一步。\n",
+  "prompts": [
+    "帮我审阅这份 NDA，列出偏离标准模板的条款。",
+    "这段合同条款有什么风险，如何改写更稳妥？",
+    "请基于下面材料生成合同风险清单，并列出已确认事实、关键假设和待确认问题。"
+  ],
+  "testCases": [
+    {
+      "id": "tc-001",
+      "title": "NDA 审阅",
+      "description": "验证法务合规审阅专家在「NDA 审阅」场景下的核心工作流。",
+      "input": "请在「NDA 审阅」场景下处理以下需求：识别 NDA 中保密期限、责任限制和例外条款风险。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "识别 NDA 中保密期限、责任限制和例外条款风险。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "smoke",
+        "happy-path"
+      ]
+    },
+    {
+      "id": "tc-002",
+      "title": "合同风险",
+      "description": "验证法务合规审阅专家在「合同风险」场景下的核心工作流。",
+      "input": "请在「合同风险」场景下处理以下需求：对一段服务协议输出风险、建议改写和待确认问题。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "对一段服务协议输出风险、建议改写和待确认问题。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "id": "tc-003",
+      "title": "合规导航",
+      "description": "验证法务合规审阅专家在「合规导航」场景下的核心工作流。",
+      "input": "请在「合规导航」场景下处理以下需求：把业务问题映射到政策条款和下一步。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "把业务问题映射到政策条款和下一步。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "integration"
+      ]
+    }
+  ],
+  "model": "",
+  "providers": [],
+  "skills": [
+    {
+      "name": "contract-review",
+      "source": "local",
+      "path": "workspace/skills/contract-review",
+      "description": "按条款、风险、建议改写和待确认项审阅合同。"
+    },
+    {
+      "name": "nda-triage",
+      "source": "local",
+      "path": "workspace/skills/nda-triage",
+      "description": "识别 NDA 偏离标准模板的条款。"
+    },
+    {
+      "name": "compliance-navigation",
+      "source": "local",
+      "path": "workspace/skills/compliance-navigation",
+      "description": "把合规问题转成适用政策、证据和下一步。"
+    }
+  ],
+  "subagents": {
+    "allowAgents": []
+  },
+  "tools": {
+    "allow": [],
+    "deny": [
+      "process",
+      "sessions_send",
+      "gateway",
+      "nodes",
+      "agents_list"
+    ],
+    "alsoAllow": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "packCount": 1,
+  "agentsCount": 18,
+  "packs": [
+    {
+      "name": "knowledge-work-agents",
+      "templateId": "tpl-a-cn-7017289c8c3f",
+      "version": "1.0.0",
+      "path": "agent-packs/knowledge-work-agents",
+      "artifact": "/Users/bytedance/Code/arkclaw-ee-gallery/artifacts/knowledge-work-agent-rewrite/packages/tpl-a-cn-7017289c8c3f.zip",
+      "agentsCount": 18,
+      "status": "draft"
+    }
+  ]
+}

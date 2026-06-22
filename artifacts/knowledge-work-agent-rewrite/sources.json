@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-06-21T15:08:59.741219+00:00",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "pasted-text-1.txt knowledge-work-plugins 中文分析",
+      "type": "upload",
+      "url": "/Users/bytedance/.codex/attachments/c8820008-5b7d-4d02-a5d5-0cd32d6a96e8/pasted-text-1.txt",
+      "confidence": "high"
+    },
+    {
+      "id": "S2",
+      "title": "ArkClaw Agent 模板打包、发布、准出要求 Wiki 与恢复的规范附件",
+      "type": "wiki",
+      "url": "https://bytedance.larkoffice.com/wiki/KORYwCeRRi2w5skRc7Xcy0uBnbe",
+      "confidence": "high",
+      "note": "嵌入 Markdown 规范已通过 docs +media-preview 恢复到 specs/package-check.md、specs/artifact-spec.md、specs/agent-best-practices.md。"
+    },
+    {
+      "id": "S3",
+      "title": "anthropics/knowledge-work-plugins README and directory list",
+      "type": "github",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "confidence": "high"
+    },
+    {
+      "id": "S4",
+      "title": "arkclaw-ee-gallery local repository conventions",
+      "type": "repo",
+      "url": "/Users/bytedance/Code/arkclaw-ee-gallery/README.md",
+      "confidence": "high"
+    },
+    {
+      "id": "S5",
+      "title": "Agent广场模板上线展示使用 Base",
+      "type": "database",
+      "url": "base://WeY2bjCdpaakuxsTpXScK0UznAe/tblE7qxuhY8mlb96",
+      "confidence": "high",
+      "note": "用于核验广场分类、产品对象和可见范围选项；生成包不复制人员或客户类元数据。"
+    }
+  ]
+}

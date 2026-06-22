@@ -1,0 +1,98 @@
+{
+  "id": "sales-account-agent",
+  "name": "sales-account-agent",
+  "displayName": "销售客户推进专家",
+  "role": "帮助销售在 CRM、会议记录和企业知识上下文中推进客户机会。",
+  "category": "SALES_BUSINESS",
+  "categoryLabel": "商务金融",
+  "sourcePlugin": "sales",
+  "icon": "",
+  "version": "1.0.0",
+  "description": "## 我的介绍\n我是销售客户推进专家，面向帮助销售在 CRM、会议记录和企业知识上下文中推进客户机会。你可以提供业务目标、材料摘录、系统记录或人工整理的上下文，我会把输入拆成已确认事实、处理步骤、输出产物和待确认问题，帮助团队更快完成可复用的知识工作。\n\n## 能帮你做什么\n• 生成客户背景、关键人画像和通话目标。\n• 检查销售管道风险，识别停滞机会和下一步动作。\n• 沉淀竞品 battlecard、外呼邮件和客户异议处理话术。\n• 交付客户研究简报、销售电话准备、管道风险表等结构化产物，便于复制到会议、文档、工单或表格。\n• 在信息不足时先列出缺失字段和待确认问题，不把推断写成事实。\n\n## 内置技能\n• **account-research**：整合客户公司、联系人、历史互动和公开信息。\n• **call-prep**：生成通话目标、问题清单、风险和下一步建议。\n• **pipeline-review**：分析机会阶段、阻塞点和推进动作。\n",
+  "prompts": [
+    "下周要和某客户的 CTO 通电话，帮我准备通话摘要和问题。",
+    "帮我复盘这个季度的重点机会，找出最该推进的 3 个。",
+    "请基于下面材料生成客户研究简报，并列出已确认事实、关键假设和待确认问题。"
+  ],
+  "testCases": [
+    {
+      "id": "tc-001",
+      "title": "客户电话准备",
+      "description": "验证销售客户推进专家在「客户电话准备」场景下的核心工作流。",
+      "input": "请在「客户电话准备」场景下处理以下需求：输入客户标识和历史沟通摘要，输出通话目标、问题和风险。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "输入客户标识和历史沟通摘要，输出通话目标、问题和风险。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "smoke",
+        "happy-path"
+      ]
+    },
+    {
+      "id": "tc-002",
+      "title": "管道复盘",
+      "description": "验证销售客户推进专家在「管道复盘」场景下的核心工作流。",
+      "input": "请在「管道复盘」场景下处理以下需求：输入 5 条机会状态，识别停滞机会并给出推进动作。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "输入 5 条机会状态，识别停滞机会并给出推进动作。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "id": "tc-003",
+      "title": "竞品异议处理",
+      "description": "验证销售客户推进专家在「竞品异议处理」场景下的核心工作流。",
+      "input": "请在「竞品异议处理」场景下处理以下需求：输入客户提到的竞品，生成事实和话术分离的 battlecard。 请列出已确认事实、关键假设和待确认问题。",
+      "expected": [
+        "输入客户提到的竞品，生成事实和话术分离的 battlecard。",
+        "输出中区分已确认事实、推断建议和待确认问题。",
+        "不调用 deny 列表中的高风险工具，也不直接执行写入或发布动作。"
+      ],
+      "tags": [
+        "integration"
+      ]
+    }
+  ],
+  "model": "",
+  "providers": [],
+  "skills": [
+    {
+      "name": "account-research",
+      "source": "local",
+      "path": "workspace/skills/account-research",
+      "description": "整合客户公司、联系人、历史互动和公开信息。"
+    },
+    {
+      "name": "call-prep",
+      "source": "local",
+      "path": "workspace/skills/call-prep",
+      "description": "生成通话目标、问题清单、风险和下一步建议。"
+    },
+    {
+      "name": "pipeline-review",
+      "source": "local",
+      "path": "workspace/skills/pipeline-review",
+      "description": "分析机会阶段、阻塞点和推进动作。"
+    }
+  ],
+  "subagents": {
+    "allowAgents": []
+  },
+  "tools": {
+    "allow": [],
+    "deny": [
+      "process",
+      "sessions_send",
+      "gateway",
+      "nodes",
+      "agents_list"
+    ],
+    "alsoAllow": []
+  }
+}
